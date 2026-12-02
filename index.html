@@ -212,7 +212,10 @@ h2.tit{font-size:clamp(1.9rem,4.6vw,2.9rem); margin:0 0 10px}
    fila con dos elementos estirandose hasta el doble de alto que las demas.
    Lo que sobra se centra, que se lee como decision y no como error. */
 .muro{display:flex; flex-wrap:wrap; gap:12px; justify-content:center}
-.muro-ancho{margin-top:12px}
+/* Las apaisadas iban a todo el ancho, y a 16:9 eso son 610 px de alto contra
+   los 315 de la tira de verticales: dos piezas pesando el doble que las cinco
+   de arriba juntas. En dos columnas bajan a ~301 px y la seccion se equilibra. */
+.muro-ancho{margin-top:12px; display:grid; grid-template-columns:repeat(2,1fr); gap:12px}
 .tile{position:relative; margin:0; aspect-ratio:var(--ar);
   flex:var(--arn) 1 calc(var(--arn) * 260px); max-width:calc(var(--arn) * 420px);
   overflow:hidden; background:var(--carbon);
@@ -229,7 +232,7 @@ h2.tit{font-size:clamp(1.9rem,4.6vw,2.9rem); margin:0 0 10px}
   place-items:center; color:var(--blanco); background:rgba(10,10,11,.55); opacity:0;
   transition:opacity 220ms var(--ease)}
 .tile:hover .tile-lupa,.tile:focus-visible .tile-lupa{opacity:1}
-.tile-ancho{flex:0 0 100%; max-width:100%; height:auto; aspect-ratio:16/9}
+.tile-ancho{width:100%; max-width:none; height:auto; aspect-ratio:16/9}
 .silencio{margin-top:18px; font-size:.8rem; color:var(--sombra)}
 
 /* ── Tríptico ── */
@@ -357,30 +360,33 @@ footer p{margin:0}
   .pan img{height:min(74vw,420px)}
   #barra .fila{gap:12px}
   #barra nav{order:3; width:100%; padding-bottom:4px}
+
+  /* Todo lo de abajo vivia por error dentro de @media prefers-reduced-motion,
+     porque me guie por la regla '#hero img{transform:none}' creyendo que era la
+     de movil. En las pruebas se veia bien —el navegador de pruebas tiene
+     reduced-motion activo— y en un telefono normal no se aplicaba NINGUNA. */
+
+  /* En vertical la foto mide poco alto y el texto encima no cabe: baja debajo,
+     sobre fondo plano. */
+  #hero{align-items:stretch}
+  #hero .dentro{position:static; max-width:none; background:var(--base);
+    padding:26px clamp(20px,5vw,48px) 34px}
+  #hero .velo{inset:auto 0 0 0; height:42%; background:
+    linear-gradient(to bottom, transparent 0%, rgba(10,10,11,.55) 70%, rgba(10,10,11,.85) 100%)}
+
+  /* Las dos apaisadas a media columna quedaban en 183x103 px, miniaturas. */
+  .muro-ancho{grid-template-columns:1fr}
+
+  /* inline-flex calcula su ancho por contenido y se pasaba del contenedor. En
+     bloque respeta el ancho disponible, y con flex-wrap parte en dos lineas. */
+  #hero .badge{display:flex; flex-wrap:wrap; justify-content:center;
+    white-space:normal; box-sizing:border-box; width:fit-content; max-width:100%;
+    font-size:.63rem; padding:8px 12px; gap:4px 8px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *{transition-duration:1ms !important; animation:none !important}
   #hero video,#hero img{transform:none}
-  /* En vertical la foto se recorta a una franja central estrecha, y el faldon
-     queda partido a media palabra: se lee "SESSION", que es peor que no verlo.
-     Se tapa con un degradado firme y el texto se apoya ahi. */
-  #hero .velo{background:
-    linear-gradient(to bottom, rgba(10,10,11,.5) 0%, rgba(10,10,11,.06) 20%,
-      rgba(10,10,11,.45) 48%, rgba(10,10,11,.93) 66%, rgba(10,10,11,.97) 100%)}
-  #hero{align-items:stretch}
-  #hero .dentro{position:static; max-width:none; background:var(--base);
-    padding:26px clamp(20px,5vw,48px) 34px}
-  #hero .velo{inset:auto 0 0 0; height:42%}
-  /* El sello no cabe de una linea a este ancho y se salia por la derecha. */
-  /* inline-flex no parte entre sus hijos aunque el texto pueda: hace falta
-     flex-wrap, si no el sello se sale por la derecha pase lo que pase. */
-  /* inline-flex calcula su ancho por contenido y puede pasarse del contenedor,
-     que es lo que lo sacaba 9 px por la derecha. En bloque respeta el ancho
-     disponible y con flex-wrap reparte sus partes en dos lineas si hace falta. */
-  #hero .badge{display:flex; flex-wrap:wrap; justify-content:center;
-    white-space:normal; box-sizing:border-box; width:fit-content; max-width:100%;
-    font-size:.63rem; padding:8px 12px; gap:4px 8px}
 }
 </style>
 </head>
@@ -1025,7 +1031,7 @@ footer p{margin:0}
 <script>
 
 
-const I18N = {"$meta":"Textos de interfaz del press kit, en los tres mercados: Chile y México (es), Europa (en), Brasil (pt). Los hechos —fechas, recintos, cifras— viven en data.json; aquí solo va lo que rotula la página.","es":{"idioma":"Idioma","verKit":"Kit de material","scroll":"Desliza","nav.bio":"Quiénes somos","nav.hitos":"Hitos","nav.media":"Multimedia","nav.trayectoria":"Trayectoria","nav.rider":"Tech rider","nav.contacto":"Contacto","cifras.title":"En números","cifras.note":"Cifras declaradas a julio de 2026.","bio.title":"Quiénes somos","bio.short":"Corta","bio.medium":"Media","bio.long":"Larga","bio.copiar":"Copiar texto","bio.copiado":"Copiado","hitos.title":"Hitos","hitos.note":"En orden de relevancia, no de fecha.","hitos.porConfirmar":"Por confirmar","media.title":"Multimedia","media.note":"Pasa el cursor para reproducir. Haz clic para verlo a pantalla completa.","media.abrir":"Ver a pantalla completa","media.cerrar":"Cerrar","media.silencio":"Los clips van sin audio: son material de prensa.","fotos.title":"Fotografía","fotos.note":"Sesión de estudio. Descarga los originales en el kit de material.","trayectoria.title":"Trayectoria","trayectoria.venues":"También","rider.title":"Tech rider","rider.note":"Requerimientos técnicos y de producción.","contacto.title":"Contacto","contacto.booking":"Booking y prensa","contacto.cta":"Escribir","contacto.kit":"Descargar el kit de material","pie.origen":"Santiago, Chile","genero":"Géneros","mercados":"Mercados","integrantes":"Integrantes","pie.actualizado":"Kit actualizado en"},"en":{"idioma":"Language","verKit":"Press material","scroll":"Scroll","nav.bio":"About","nav.hitos":"Highlights","nav.media":"Media","nav.trayectoria":"Live history","nav.rider":"Tech rider","nav.contacto":"Contact","cifras.title":"In numbers","cifras.note":"Figures as declared in July 2026.","bio.title":"About","bio.short":"Short","bio.medium":"Medium","bio.long":"Long","bio.copiar":"Copy text","bio.copiado":"Copied","hitos.title":"Highlights","hitos.note":"Ordered by relevance, not by date.","hitos.porConfirmar":"To be confirmed","media.title":"Media","media.note":"Hover to play. Click for full screen.","media.abrir":"View full screen","media.cerrar":"Close","media.silencio":"Clips are silent: they are press material.","fotos.title":"Photography","fotos.note":"Studio session. Download the originals from the press material.","trayectoria.title":"Live history","trayectoria.venues":"Also","rider.title":"Tech rider","rider.note":"Technical and production requirements.","contacto.title":"Contact","contacto.booking":"Booking and press","contacto.cta":"Get in touch","contacto.kit":"Download the press material","pie.origen":"Santiago, Chile","genero":"Genres","mercados":"Markets","integrantes":"Members","pie.actualizado":"Kit updated"},"pt":{"idioma":"Idioma","verKit":"Material de imprensa","scroll":"Role","nav.bio":"Quem somos","nav.hitos":"Destaques","nav.media":"Multimídia","nav.trayectoria":"Histórico ao vivo","nav.rider":"Tech rider","nav.contacto":"Contato","cifras.title":"Em números","cifras.note":"Números declarados em julho de 2026.","bio.title":"Quem somos","bio.short":"Curta","bio.medium":"Média","bio.long":"Longa","bio.copiar":"Copiar texto","bio.copiado":"Copiado","hitos.title":"Destaques","hitos.note":"Em ordem de relevância, não de data.","hitos.porConfirmar":"A confirmar","media.title":"Multimídia","media.note":"Passe o cursor para reproduzir. Clique para ver em tela cheia.","media.abrir":"Ver em tela cheia","media.cerrar":"Fechar","media.silencio":"Os clipes são sem áudio: é material de imprensa.","fotos.title":"Fotografia","fotos.note":"Sessão de estúdio. Baixe os originais no material de imprensa.","trayectoria.title":"Histórico ao vivo","trayectoria.venues":"Também","rider.title":"Tech rider","rider.note":"Requisitos técnicos e de produção.","contacto.title":"Contato","contacto.booking":"Booking e imprensa","contacto.cta":"Entrar em contato","contacto.kit":"Baixar o material de imprensa","pie.origen":"Santiago, Chile","genero":"Gêneros","mercados":"Mercados","integrantes":"Integrantes","pie.actualizado":"Kit atualizado em"}};
+const I18N = {"$meta":"Textos de interfaz del press kit, en los tres mercados: Chile y México (es), Europa (en), Brasil (pt). Los hechos —fechas, recintos, cifras— viven en data.json; aquí solo va lo que rotula la página.","es":{"idioma":"Idioma","verKit":"Kit de material","scroll":"Desliza","nav.bio":"Quiénes somos","nav.hitos":"Hitos","nav.media":"Multimedia","nav.trayectoria":"Trayectoria","nav.rider":"Tech rider","nav.contacto":"Contacto","cifras.title":"En números","cifras.note":"Cifras declaradas a julio de 2026.","bio.title":"Quiénes somos","bio.short":"Corta","bio.medium":"Media","bio.long":"Larga","bio.copiar":"Copiar texto","bio.copiado":"Copiado","hitos.title":"Hitos","hitos.note":"En orden de relevancia, no de fecha.","hitos.porConfirmar":"Por confirmar","media.title":"Multimedia","media.note":"Pasa el cursor para reproducir. Haz clic para verlo a pantalla completa, con sonido.","media.abrir":"Ver a pantalla completa","media.cerrar":"Cerrar","media.silencio":"En el muro van en silencio. Al abrirlos a pantalla completa suenan.","fotos.title":"Fotografía","fotos.note":"Sesión de estudio. Descarga los originales en el kit de material.","trayectoria.title":"Trayectoria","trayectoria.venues":"También","rider.title":"Tech rider","rider.note":"Requerimientos técnicos y de producción.","contacto.title":"Contacto","contacto.booking":"Booking y prensa","contacto.cta":"Escribir","contacto.kit":"Descargar el kit de material","pie.origen":"Santiago, Chile","genero":"Géneros","mercados":"Mercados","integrantes":"Integrantes","pie.actualizado":"Kit actualizado en"},"en":{"idioma":"Language","verKit":"Press material","scroll":"Scroll","nav.bio":"About","nav.hitos":"Highlights","nav.media":"Media","nav.trayectoria":"Live history","nav.rider":"Tech rider","nav.contacto":"Contact","cifras.title":"In numbers","cifras.note":"Figures as declared in July 2026.","bio.title":"About","bio.short":"Short","bio.medium":"Medium","bio.long":"Long","bio.copiar":"Copy text","bio.copiado":"Copied","hitos.title":"Highlights","hitos.note":"Ordered by relevance, not by date.","hitos.porConfirmar":"To be confirmed","media.title":"Media","media.note":"Hover to play. Click for full screen, with sound.","media.abrir":"View full screen","media.cerrar":"Close","media.silencio":"Muted in the grid. They play with sound in full screen.","fotos.title":"Photography","fotos.note":"Studio session. Download the originals from the press material.","trayectoria.title":"Live history","trayectoria.venues":"Also","rider.title":"Tech rider","rider.note":"Technical and production requirements.","contacto.title":"Contact","contacto.booking":"Booking and press","contacto.cta":"Get in touch","contacto.kit":"Download the press material","pie.origen":"Santiago, Chile","genero":"Genres","mercados":"Markets","integrantes":"Members","pie.actualizado":"Kit updated"},"pt":{"idioma":"Idioma","verKit":"Material de imprensa","scroll":"Role","nav.bio":"Quem somos","nav.hitos":"Destaques","nav.media":"Multimídia","nav.trayectoria":"Histórico ao vivo","nav.rider":"Tech rider","nav.contacto":"Contato","cifras.title":"Em números","cifras.note":"Números declarados em julho de 2026.","bio.title":"Quem somos","bio.short":"Curta","bio.medium":"Média","bio.long":"Longa","bio.copiar":"Copiar texto","bio.copiado":"Copiado","hitos.title":"Destaques","hitos.note":"Em ordem de relevância, não de data.","hitos.porConfirmar":"A confirmar","media.title":"Multimídia","media.note":"Passe o cursor para reproduzir. Clique para ver em tela cheia, com som.","media.abrir":"Ver em tela cheia","media.cerrar":"Fechar","media.silencio":"No mural vão mudos. Ao abrir em tela cheia, com som.","fotos.title":"Fotografia","fotos.note":"Sessão de estúdio. Baixe os originais no material de imprensa.","trayectoria.title":"Histórico ao vivo","trayectoria.venues":"Também","rider.title":"Tech rider","rider.note":"Requisitos técnicos e de produção.","contacto.title":"Contato","contacto.booking":"Booking e imprensa","contacto.cta":"Entrar em contato","contacto.kit":"Baixar o material de imprensa","pie.origen":"Santiago, Chile","genero":"Gêneros","mercados":"Mercados","integrantes":"Integrantes","pie.actualizado":"Kit atualizado em"}};
 const LANGS = ["es","en","pt"];
 
 // ── Idioma ────────────────────────────────────────────────────────────────
