@@ -222,6 +222,13 @@ h2.tit{font-size:clamp(1.9rem,4.6vw,2.9rem); margin:0 0 10px}
   padding:14px 20px; font-size:.94rem; align-items:baseline}
 .gigs .g-v{font-weight:500}
 .gigs .g-d{color:var(--niebla)}
+/* El nombre del artista es el dato que vale de cada renglon: cuatro «Zamna
+   Tulum» seguidos dicen menos que los cuatro nombres distintos que van al lado.
+   Va en blanco y no en naranja a proposito — el naranja esta reservado a tres
+   sitios en todo el kit, y once nombres naranjas aqui apagarian el sello de
+   Creamfields, que es el que tiene que gritar. El contraste contra el gris del
+   rol ya los levanta. */
+.gigs .g-a{color:var(--blanco); font-weight:500}
 .gigs .g-c{color:var(--sombra); font-size:.84rem; text-align:right}
 .gigs li.t1 .g-v{color:var(--blanco)}
 .venues{color:var(--sombra); font-size:.88rem; max-width:78ch}
@@ -475,13 +482,6 @@ footer p{margin:0}
   </li><li class="hl" style="--i:5">
     <span class="hl-n">05</span>
     <div class="hl-cuerpo">
-      <h3>Vagalume </h3>
-      <p>Junto a Satoshi Tomiie</p>
-      <span class="hl-meta">Tulum, México</span>
-    </div>
-  </li><li class="hl" style="--i:6">
-    <span class="hl-n">06</span>
-    <div class="hl-cuerpo">
       <h3>Ibiza Global Radio &amp; TV </h3>
       <p>Set transmitido en radio y televisión</p>
       <span class="hl-meta">2026 · julio</span>
@@ -517,13 +517,6 @@ footer p{margin:0}
   </li><li class="hl" style="--i:5">
     <span class="hl-n">05</span>
     <div class="hl-cuerpo">
-      <h3>Vagalume </h3>
-      <p>Alongside Satoshi Tomiie</p>
-      <span class="hl-meta">Tulum, Mexico</span>
-    </div>
-  </li><li class="hl" style="--i:6">
-    <span class="hl-n">06</span>
-    <div class="hl-cuerpo">
       <h3>Ibiza Global Radio &amp; TV </h3>
       <p>Set broadcast on radio and television</p>
       <span class="hl-meta">2026 · July</span>
@@ -558,13 +551,6 @@ footer p{margin:0}
     </div>
   </li><li class="hl" style="--i:5">
     <span class="hl-n">05</span>
-    <div class="hl-cuerpo">
-      <h3>Vagalume </h3>
-      <p>Ao lado de Satoshi Tomiie</p>
-      <span class="hl-meta">Tulum, México</span>
-    </div>
-  </li><li class="hl" style="--i:6">
-    <span class="hl-n">06</span>
     <div class="hl-cuerpo">
       <h3>Ibiza Global Radio &amp; TV </h3>
       <p>Set transmitido em rádio e televisão</p>
@@ -643,27 +629,31 @@ footer p{margin:0}
   <ul class="gigs">
     <li class="t1">
       <span class="g-v">Creamfields Chile</span>
-      <span class="g-d">Main Stage</span>
+      <span class="g-d">Main Stage · <b class="g-a">Calvin Harris, Charlotte de Witte, Innellea, Fisher</b></span>
       <span class="g-c">Santiago, Chile</span>
     </li><li class="t1">
       <span class="g-v">Zamna Tulum</span>
-      <span class="g-d">Side stage · David Guetta</span>
+      <span class="g-d">Side stage · <b class="g-a">David Guetta</b></span>
       <span class="g-c">Tulum, México</span>
     </li><li class="t1">
       <span class="g-v">Zamna Tulum</span>
-      <span class="g-d">Side stage · RÜFÜS DU SOL</span>
+      <span class="g-d">Side stage · <b class="g-a">RÜFÜS DU SOL</b></span>
       <span class="g-c">Tulum, México</span>
     </li><li class="t1">
       <span class="g-v">Zamna Tulum</span>
-      <span class="g-d">Side stage · Keinemusik</span>
+      <span class="g-d">Side stage · <b class="g-a">Keinemusik</b></span>
       <span class="g-c">Tulum, México</span>
     </li><li class="t1">
       <span class="g-v">Zamna Tulum</span>
-      <span class="g-d">Side stage · Adriatique</span>
+      <span class="g-d">Side stage · <b class="g-a">Adriatique</b></span>
       <span class="g-c">Tulum, México</span>
     </li><li class="t1">
       <span class="g-v">Piknic Electronik</span>
-      <span class="g-d">con Cuartero</span>
+      <span class="g-d">con <b class="g-a">Cuartero</b></span>
+      <span class="g-c">Santiago, Chile</span>
+    </li><li class="t1">
+      <span class="g-v">Piknic Electronik</span>
+      <span class="g-d">con <b class="g-a">Mathias Kaden, Apache, Curol</b></span>
       <span class="g-c">Santiago, Chile</span>
     </li><li class="t1">
       <span class="g-v">Dunes · Sigma</span>
@@ -674,28 +664,32 @@ footer p{margin:0}
       <span class="g-d">Showcase</span>
       <span class="g-c">Barcelona, España</span>
     </li><li class="t2">
+      <span class="g-v">Mandala</span>
+      <span class="g-d">con <b class="g-a">Curol</b></span>
+      <span class="g-c">Santiago, Chile</span>
+    </li><li class="t2">
       <span class="g-v">Club Amanda</span>
-      <span class="g-d">Official After Piknic · con Michael Mayer</span>
+      <span class="g-d">Official After Piknic · con <b class="g-a">Michael Mayer</b></span>
       <span class="g-c">Santiago, Chile</span>
     </li><li class="t2">
       <span class="g-v">Vagalume</span>
-      <span class="g-d">con Satoshi Tomiie</span>
+      <span class="g-d">con <b class="g-a">Satoshi Tomiie</b></span>
       <span class="g-c">Tulum, México</span>
     </li><li class="t2">
       <span class="g-v">Misa</span>
-      <span class="g-d">con Eli Iwasa</span>
+      <span class="g-d">con <b class="g-a">Eli Iwasa</b></span>
       <span class="g-c">Santiago, Chile</span>
     </li><li class="t2">
       <span class="g-v">Clubbing New City</span>
-      <span class="g-d">con Francisco Allendes</span>
+      <span class="g-d">con <b class="g-a">Francisco Allendes</b></span>
       <span class="g-c">La Serena, Chile</span>
     </li><li class="t2">
       <span class="g-v">Hotel W</span>
-      <span class="g-d">con Sistek</span>
+      <span class="g-d">con <b class="g-a">Sistek</b></span>
       <span class="g-c">Santiago, Chile</span>
     </li><li class="t2">
       <span class="g-v">Private Party</span>
-      <span class="g-d">con Lexlay</span>
+      <span class="g-d">con <b class="g-a">Lexlay</b></span>
       <span class="g-c">Santiago, Chile</span>
     </li><li class="t2">
       <span class="g-v">El Ático Club · Finca 4 Elementos</span>
@@ -708,27 +702,31 @@ footer p{margin:0}
   <ul class="gigs">
     <li class="t1">
       <span class="g-v">Creamfields Chile</span>
-      <span class="g-d">Main Stage</span>
+      <span class="g-d">Main Stage · <b class="g-a">Calvin Harris, Charlotte de Witte, Innellea, Fisher</b></span>
       <span class="g-c">Santiago, Chile</span>
     </li><li class="t1">
       <span class="g-v">Zamna Tulum</span>
-      <span class="g-d">Side stage · David Guetta</span>
+      <span class="g-d">Side stage · <b class="g-a">David Guetta</b></span>
       <span class="g-c">Tulum, México</span>
     </li><li class="t1">
       <span class="g-v">Zamna Tulum</span>
-      <span class="g-d">Side stage · RÜFÜS DU SOL</span>
+      <span class="g-d">Side stage · <b class="g-a">RÜFÜS DU SOL</b></span>
       <span class="g-c">Tulum, México</span>
     </li><li class="t1">
       <span class="g-v">Zamna Tulum</span>
-      <span class="g-d">Side stage · Keinemusik</span>
+      <span class="g-d">Side stage · <b class="g-a">Keinemusik</b></span>
       <span class="g-c">Tulum, México</span>
     </li><li class="t1">
       <span class="g-v">Zamna Tulum</span>
-      <span class="g-d">Side stage · Adriatique</span>
+      <span class="g-d">Side stage · <b class="g-a">Adriatique</b></span>
       <span class="g-c">Tulum, México</span>
     </li><li class="t1">
       <span class="g-v">Piknic Electronik</span>
-      <span class="g-d">with Cuartero</span>
+      <span class="g-d">with <b class="g-a">Cuartero</b></span>
+      <span class="g-c">Santiago, Chile</span>
+    </li><li class="t1">
+      <span class="g-v">Piknic Electronik</span>
+      <span class="g-d">with <b class="g-a">Mathias Kaden, Apache, Curol</b></span>
       <span class="g-c">Santiago, Chile</span>
     </li><li class="t1">
       <span class="g-v">Dunes · Sigma</span>
@@ -739,28 +737,32 @@ footer p{margin:0}
       <span class="g-d">Showcase</span>
       <span class="g-c">Barcelona, España</span>
     </li><li class="t2">
+      <span class="g-v">Mandala</span>
+      <span class="g-d">with <b class="g-a">Curol</b></span>
+      <span class="g-c">Santiago, Chile</span>
+    </li><li class="t2">
       <span class="g-v">Club Amanda</span>
-      <span class="g-d">Official After Piknic · con Michael Mayer</span>
+      <span class="g-d">Official After Piknic · with <b class="g-a">Michael Mayer</b></span>
       <span class="g-c">Santiago, Chile</span>
     </li><li class="t2">
       <span class="g-v">Vagalume</span>
-      <span class="g-d">with Satoshi Tomiie</span>
+      <span class="g-d">with <b class="g-a">Satoshi Tomiie</b></span>
       <span class="g-c">Tulum, México</span>
     </li><li class="t2">
       <span class="g-v">Misa</span>
-      <span class="g-d">with Eli Iwasa</span>
+      <span class="g-d">with <b class="g-a">Eli Iwasa</b></span>
       <span class="g-c">Santiago, Chile</span>
     </li><li class="t2">
       <span class="g-v">Clubbing New City</span>
-      <span class="g-d">with Francisco Allendes</span>
+      <span class="g-d">with <b class="g-a">Francisco Allendes</b></span>
       <span class="g-c">La Serena, Chile</span>
     </li><li class="t2">
       <span class="g-v">Hotel W</span>
-      <span class="g-d">with Sistek</span>
+      <span class="g-d">with <b class="g-a">Sistek</b></span>
       <span class="g-c">Santiago, Chile</span>
     </li><li class="t2">
       <span class="g-v">Private Party</span>
-      <span class="g-d">with Lexlay</span>
+      <span class="g-d">with <b class="g-a">Lexlay</b></span>
       <span class="g-c">Santiago, Chile</span>
     </li><li class="t2">
       <span class="g-v">El Ático Club · Finca 4 Elementos</span>
@@ -773,27 +775,31 @@ footer p{margin:0}
   <ul class="gigs">
     <li class="t1">
       <span class="g-v">Creamfields Chile</span>
-      <span class="g-d">Main Stage</span>
+      <span class="g-d">Main Stage · <b class="g-a">Calvin Harris, Charlotte de Witte, Innellea, Fisher</b></span>
       <span class="g-c">Santiago, Chile</span>
     </li><li class="t1">
       <span class="g-v">Zamna Tulum</span>
-      <span class="g-d">Side stage · David Guetta</span>
+      <span class="g-d">Side stage · <b class="g-a">David Guetta</b></span>
       <span class="g-c">Tulum, México</span>
     </li><li class="t1">
       <span class="g-v">Zamna Tulum</span>
-      <span class="g-d">Side stage · RÜFÜS DU SOL</span>
+      <span class="g-d">Side stage · <b class="g-a">RÜFÜS DU SOL</b></span>
       <span class="g-c">Tulum, México</span>
     </li><li class="t1">
       <span class="g-v">Zamna Tulum</span>
-      <span class="g-d">Side stage · Keinemusik</span>
+      <span class="g-d">Side stage · <b class="g-a">Keinemusik</b></span>
       <span class="g-c">Tulum, México</span>
     </li><li class="t1">
       <span class="g-v">Zamna Tulum</span>
-      <span class="g-d">Side stage · Adriatique</span>
+      <span class="g-d">Side stage · <b class="g-a">Adriatique</b></span>
       <span class="g-c">Tulum, México</span>
     </li><li class="t1">
       <span class="g-v">Piknic Electronik</span>
-      <span class="g-d">com Cuartero</span>
+      <span class="g-d">com <b class="g-a">Cuartero</b></span>
+      <span class="g-c">Santiago, Chile</span>
+    </li><li class="t1">
+      <span class="g-v">Piknic Electronik</span>
+      <span class="g-d">com <b class="g-a">Mathias Kaden, Apache, Curol</b></span>
       <span class="g-c">Santiago, Chile</span>
     </li><li class="t1">
       <span class="g-v">Dunes · Sigma</span>
@@ -804,28 +810,32 @@ footer p{margin:0}
       <span class="g-d">Showcase</span>
       <span class="g-c">Barcelona, España</span>
     </li><li class="t2">
+      <span class="g-v">Mandala</span>
+      <span class="g-d">com <b class="g-a">Curol</b></span>
+      <span class="g-c">Santiago, Chile</span>
+    </li><li class="t2">
       <span class="g-v">Club Amanda</span>
-      <span class="g-d">Official After Piknic · con Michael Mayer</span>
+      <span class="g-d">Official After Piknic · com <b class="g-a">Michael Mayer</b></span>
       <span class="g-c">Santiago, Chile</span>
     </li><li class="t2">
       <span class="g-v">Vagalume</span>
-      <span class="g-d">com Satoshi Tomiie</span>
+      <span class="g-d">com <b class="g-a">Satoshi Tomiie</b></span>
       <span class="g-c">Tulum, México</span>
     </li><li class="t2">
       <span class="g-v">Misa</span>
-      <span class="g-d">com Eli Iwasa</span>
+      <span class="g-d">com <b class="g-a">Eli Iwasa</b></span>
       <span class="g-c">Santiago, Chile</span>
     </li><li class="t2">
       <span class="g-v">Clubbing New City</span>
-      <span class="g-d">com Francisco Allendes</span>
+      <span class="g-d">com <b class="g-a">Francisco Allendes</b></span>
       <span class="g-c">La Serena, Chile</span>
     </li><li class="t2">
       <span class="g-v">Hotel W</span>
-      <span class="g-d">com Sistek</span>
+      <span class="g-d">com <b class="g-a">Sistek</b></span>
       <span class="g-c">Santiago, Chile</span>
     </li><li class="t2">
       <span class="g-v">Private Party</span>
-      <span class="g-d">com Lexlay</span>
+      <span class="g-d">com <b class="g-a">Lexlay</b></span>
       <span class="g-c">Santiago, Chile</span>
     </li><li class="t2">
       <span class="g-v">El Ático Club · Finca 4 Elementos</span>
